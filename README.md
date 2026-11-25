@@ -5,7 +5,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/tutorial-sdk.svg)](https://pypi.org/project/tutorial-sdk/)
 [![Tests](https://github.com/BNL-PESO-Hub/tutorial-sdk/actions/workflows/tests.yml/badge.svg)](https://github.com/BNL-PESO-Hub/tutorial-sdk/actions/workflows/tests.yml)
 [![Deploy Docs](https://github.com/BNL-PESO-Hub/tutorial-sdk/actions/workflows/docs.yml/badge.svg)](https://github.com/BNL-PESO-Hub/tutorial-sdk/actions/workflows/docs.yml)
-[![License](https://img.shields.io/badge/license-Apache--2.0-orange.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause-orange.svg)](LICENSE)
 
 A **declarative, reproducible tutorial packaging system** and command-line tool that bridges the gap between technical content and stable containerized runtimes.
 
@@ -39,4 +39,4 @@ This project was inspired by and carries the core ideas of the [ExaWorks](http:/
 
 ## License
 
-This project is licensed under the [Apache License, Version 2.0](LICENSE).
+This project is licensed under the [BSD 3-Clause License](LICENSE).

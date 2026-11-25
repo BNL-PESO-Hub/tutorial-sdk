@@ -112,6 +112,9 @@ backward-compatible.
   `RuntimeLauncher`, `ContainerValidator`, `TutorialSpec.to_manifest_dict()`,
   and `tutorial-sdk ci` share `TutorialSpec.resolve_image()` instead of
   duplicating fallback logic or scanning content files during `ci` builds.
+- **Project license updated to BSD-3-Clause**: relicensed `tutorial-sdk` from
+  `Apache-2.0` to `BSD-3-Clause` and updated `LICENSE`, `NOTICE`, and package
+  metadata.
 
 ### Fixed
 
