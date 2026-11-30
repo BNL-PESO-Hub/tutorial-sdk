@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -286,14 +286,36 @@
   
   
   
+    
+    
+      <li class="md-tabs__item">
+        <a href="cli/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  References
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
     <li class="md-tabs__item">
-      <a href="cli/" class="md-tabs__link">
+      <a href="development/" class="md-tabs__link">
         
   
   
     
   
-  CLI Reference
+  Development
 
       </a>
     </li>
@@ -305,20 +327,17 @@
   
   
   
-    
-    
-      <li class="md-tabs__item">
-        <a href="api-example/" class="md-tabs__link">
-          
+    <li class="md-tabs__item">
+      <a href="troubleshooting/" class="md-tabs__link">
+        
   
   
     
   
-  Python API Reference
+  Troubleshooting
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -452,10 +471,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#development-install" class="md-nav__link">
+  <a href="#choosing-a-container-backend" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Development Install
+        Choosing a Container Backend
       
     </span>
   </a>
@@ -596,33 +615,6 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="cli/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CLI Reference
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
     
     
       
@@ -645,17 +637,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Python API Reference
+    References
   
 
     
@@ -666,12 +658,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Python API Reference
+    References
   
 
           </label>
@@ -684,14 +676,14 @@
   
   
     <li class="md-nav__item">
-      <a href="api-example/" class="md-nav__link">
+      <a href="cli/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Usage Example
+    CLI Reference
   
 
     
@@ -719,7 +711,7 @@
   <span class="md-ellipsis">
     
   
-    Public API
+    Python API Reference
   
 
     
@@ -740,14 +732,14 @@
   
   
     <li class="md-nav__item">
-      <a href="api-package/" class="md-nav__link">
+      <a href="api-example/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Full SDK API
+    API Usage Example
   
 
     
@@ -764,6 +756,60 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -807,10 +853,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#development-install" class="md-nav__link">
+  <a href="#choosing-a-container-backend" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Development Install
+        Choosing a Container Backend
       
     </span>
   </a>
@@ -905,24 +951,32 @@
 
 <h1 id="_1"><img alt="Tutorial SDK Banner" src="assets/images/tutorial-sdk-banner-modern.png" /></h1>
 <p>A <strong>declarative, reproducible tutorial packaging system</strong> and command-line tool that bridges the gap between technical content and stable containerized runtimes.</p>
-<p><code>tutorial-sdk</code> moves technical content creators from hand-crafted Dockerfiles, floating dependencies, and loose notebooks to structured, reproducible tutorial package management. A single, Pydantic-validated <code>tutorial.yml</code> declares the full tutorial surface — metadata, contents, package environments, and validation rules — while the SDK synthesizes deterministic Dockerfiles, runs notebook-aware local and container validation, integrates with GitHub Actions via <code>tutorial-sdk ci</code>, and provides scaffolding templates for workshops, course modules, or custom lab exercises.</p>
+<p><code>tutorial-sdk</code> moves technical content creators from hand-crafted Dockerfiles, floating dependencies, and loose notebooks to structured, reproducible tutorial package management. A single, Pydantic-validated <code>tutorial.yml</code> declares the full tutorial specification — metadata, contents, package environments, and validation rules — while the SDK synthesizes deterministic Dockerfiles, runs notebook-aware local and container validation, integrates with GitHub Actions via <code>tutorial-sdk ci</code>, and provides scaffolding templates for workshops, course modules, or custom lab exercises.</p>
 <hr />
 <h2 id="installation">Installation</h2>
 <p>Install <code>tutorial-sdk</code> from PyPI:</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>tutorial-sdk
 </code></pre></div>
-<h3 id="development-install">Development Install</h3>
-<p>To install in editable development mode (for contributing or local development):</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Clone the repository</span>
-git<span class="w"> </span>clone<span class="w"> </span>https://github.com/bnl-peso-hub/tutorial-sdk.git
-<span class="nb">cd</span><span class="w"> </span>tutorial-sdk
-
-<span class="c1"># Install in development mode with test and formatting extras</span>
-<span class="nv">SETUPTOOLS_SCM_PRETEND_VERSION</span><span class="o">=</span><span class="m">0</span>.1.0<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
+<p>To use docker-py for container operations (the <code>docker-sdk</code> backend), install
+the <code>docker</code> extra:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'tutorial-sdk[docker]'</span>
 </code></pre></div>
-<blockquote>
-<p><strong>Note:</strong> <code>tutorial-sdk</code> uses <a href="https://github.com/pypa/setuptools-scm">setuptools-scm</a> to derive its version from git tags. On a fresh clone without a release tag, <code>setuptools-scm</code> cannot determine the version automatically. Setting <code>SETUPTOOLS_SCM_PRETEND_VERSION</code> provides a fallback version for the local install.</p>
-</blockquote>
+<p>The base install needs only <code>pydantic</code> and <code>PyYAML</code> (plus <code>tomli</code> on Python
+3.10); configuration, scaffolding, Dockerfile generation, and static validation
+work without Docker.</p>
+<h3 id="choosing-a-container-backend">Choosing a Container Backend</h3>
+<p><code>build</code>, <code>validate --container</code>, <code>run</code>, and <code>ci</code> talk to Docker through a
+container backend: the Docker CLI (<code>docker-cli</code>) or docker-py (<code>docker-sdk</code>).
+By default (<code>auto</code>), docker-py is used when it is installed and the Docker
+daemon answers, and the Docker CLI otherwise. To choose one, pass
+<code>--backend</code>, set <code>TUTORIAL_SDK_BACKEND</code>, or set <code>build.backend</code> in
+<code>tutorial.yml</code> (see <a href="cli/#choosing-a-container-backend">Choosing a Container Backend</a>).</p>
+<p>Check what is available, and what a command would use, with:</p>
+<div class="highlight"><pre><span></span><code>tutorial-sdk<span class="w"> </span>doctor
+</code></pre></div>
+<p>With docker-py, Docker Desktop, Colima, and OrbStack are found through the
+current Docker context when <code>DOCKER_HOST</code> is unset (see
+<a href="troubleshooting/#docker-py-cannot-find-the-daemon">Troubleshooting</a>).</p>
 <hr />
 <h2 id="quickstart">Quickstart</h2>
 <p>Get up and running in a few simple steps.</p>
@@ -961,7 +1015,7 @@ tutorial-sdk<span class="w"> </span>run
       └── helpers.py      # Python utility modules
 </code></pre></div>
 <blockquote>
-<p><strong>Note:</strong> Generated artifacts include: (a) <code>tutorial-manifest.json</code> — full details of the resulted tutorial package (dependencies, content, validation rules, etc.); (b) <code>tutorial-validation.json</code> — automated validation check report (Warnings and Errors).</p>
+<p><strong>Note:</strong> Generated artifacts include: (a) <code>tutorial-manifest.json</code> — full details of the resulting tutorial package (dependencies, content, entrypoint, etc.); (b) <code>tutorial-validation.json</code> — automated validation check report (checks, warnings, and errors).</p>
 </blockquote>
 
 
@@ -1020,10 +1074,10 @@ tutorial-sdk<span class="w"> </span>run
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.tracking", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.tracking", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="assets/javascripts/tables.js"></script>
       

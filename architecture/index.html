@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -288,14 +288,36 @@
   
   
   
+    
+    
+      <li class="md-tabs__item">
+        <a href="../cli/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  References
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
     <li class="md-tabs__item">
-      <a href="../cli/" class="md-tabs__link">
+      <a href="../development/" class="md-tabs__link">
         
   
   
     
   
-  CLI Reference
+  Development
 
       </a>
     </li>
@@ -307,20 +329,17 @@
   
   
   
-    
-    
-      <li class="md-tabs__item">
-        <a href="../api-example/" class="md-tabs__link">
-          
+    <li class="md-tabs__item">
+      <a href="../troubleshooting/" class="md-tabs__link">
+        
   
   
     
   
-  Python API Reference
+  Troubleshooting
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -481,6 +500,61 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#create-or-load-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create or Load a Project
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#project-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#backend-selection-and-delegation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backend Selection and Delegation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-layers-and-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Layers and Modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#1-configuration-layer-specpy-configpy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -568,6 +642,111 @@
     <span class="md-ellipsis">
       
         7. Runtime Execution Layer (runtime/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-container-backend-layer-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Container Backend Layer (backend/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-diagnostics-doctorpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Diagnostics (doctor.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container-backends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container Backends
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Container Backends">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#backend-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backend Selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#native-vs-delegated-docker-sdk-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native vs. Delegated docker-sdk Operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Builds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pushes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pushes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#foreground-runs-and-stop-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foreground Runs and Stop Policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#managed-container-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managed-Container Label
       
     </span>
   </a>
@@ -670,33 +849,6 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../cli/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CLI Reference
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
     
     
       
@@ -719,17 +871,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Python API Reference
+    References
   
 
     
@@ -740,12 +892,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Python API Reference
+    References
   
 
           </label>
@@ -758,14 +910,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../api-example/" class="md-nav__link">
+      <a href="../cli/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Usage Example
+    CLI Reference
   
 
     
@@ -793,7 +945,7 @@
   <span class="md-ellipsis">
     
   
-    Public API
+    Python API Reference
   
 
     
@@ -814,14 +966,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../api-package/" class="md-nav__link">
+      <a href="../api-example/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Full SDK API
+    API Usage Example
   
 
     
@@ -838,6 +990,60 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -879,6 +1085,61 @@
   
     <nav class="md-nav" aria-label="Modular Layout">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-or-load-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create or Load a Project
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#project-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#backend-selection-and-delegation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backend Selection and Delegation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-layers-and-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Layers and Modules
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#1-configuration-layer-specpy-configpy" class="md-nav__link">
@@ -974,6 +1235,111 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#8-container-backend-layer-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Container Backend Layer (backend/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-diagnostics-doctorpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Diagnostics (doctor.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container-backends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container Backends
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Container Backends">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#backend-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backend Selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#native-vs-delegated-docker-sdk-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native vs. Delegated docker-sdk Operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Builds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pushes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pushes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#foreground-runs-and-stop-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foreground Runs and Stop Policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#managed-container-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managed-Container Label
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1054,69 +1420,122 @@
 <hr />
 <h2 id="modular-layout">Modular Layout</h2>
 <p>The internal architecture divides duties across clear modules, ensuring high testability, predictable builds, and structured validation.</p>
-<pre class="mermaid"><code>flowchart TD
+<h3 id="create-or-load-a-project">Create or Load a Project</h3>
+<pre class="mermaid"><code>flowchart LR
 
-    subgraph Config_Layer ["Configuration"]
-        YAML[tutorial.yml] -.-&gt; Spec[TutorialSpec]
+    subgraph Configuration["Configuration"]
+        direction LR
+        YAML[/"tutorial.yml"/]
+        Spec["TutorialSpec"]
+        YAML -.-&gt; Spec
     end
 
-    subgraph Scaffold_Layer ["Scaffold &amp; Import"]
-        Scaffolder[ProjectScaffolder]
-        Importer[ProjectImporter]
+    subgraph Interface["Interface"]
+        direction LR
+        CLI["CLI"]
+        API["Python API"]
+        ProjectAPI["TutorialProject API"]
+        CLI &amp; API --&gt; ProjectAPI
     end
 
-    subgraph Core_Orchestration ["Orchestration"]
-        Project[TutorialProject]
-        Resolver[TutorialResolver]
+    Creation["ProjectScaffolder / ProjectImporter (writes tutorial.yml if absent)"]
+    Loader[["load()"]]
+    Project["TutorialProject"]
+
+    ProjectAPI --&gt;|"init*()"| Creation --&gt; Project
+    Creation -.-&gt; YAML
+    ProjectAPI --&gt; Loader ----&gt; Project
+    Spec -.-&gt; Project</code></pre>
+<p>Create and import methods return a project instance and write <code>tutorial.yml</code> if it is absent. <code>load()</code> parses the existing file into a <code>TutorialSpec</code> and returns a project instance.</p>
+<h3 id="project-operations">Project Operations</h3>
+<pre class="mermaid"><code>flowchart LR
+
+    subgraph Validation["Validation"]
+        direction TD
+        StaticVal["Static validators: Asset · Notebook · Dependency"]
+        ContainerVal["ContainerValidator"]
     end
 
-    subgraph Generation_Layer ["Generation"]
-        DFGen[DockerfileGenerator]
-        MGen[ManifestGenerator]
-        DCGen[DevcontainerGenerator]
+    subgraph Build["Build"]
+        direction TD
+        LocalBuilder["LocalBuilder"]
+        Generators["DockerfileGenerator&lt;br/&gt;ManifestGenerator&lt;br/&gt;DevcontainerGenerator"]
+        DockerBuilder["DockerBuilder"]
+        LocalBuilder --&gt;|"prepare()"| Generators
+        LocalBuilder --&gt; DockerBuilder
+        Generators -.-&gt; DockerBuilder
     end
 
-    subgraph Build_Layer ["Build"]
-        LocalBuilder[LocalBuilder]
-        DockerBuilder[DockerBuilder]
-        BuildResult[BuildResult]
+    Project["TutorialProject"]
+    Resolver["TutorialResolver"]
+    Launcher["RuntimeLauncher"]
+
+    ResolutionResult(["ResolutionResult"])
+    BuildResult(["BuildResult"])
+    Report(["ValidationReport"])
+    RunResult(["RunResult"])
+
+    Project --&gt;|"resolve() / inspect()"| Resolver
+    Resolver --&gt; ResolutionResult
+
+    Project --&gt;|"validate()"| Validation
+    Project -.-&gt;|"container=True"| ContainerVal
+    Validation --&gt; Report
+
+    Project --&gt;|"build()"| Build
+    Build --&gt; BuildResult
+
+    Project --&gt;|"run()"| Launcher
+    Launcher --&gt; RunResult</code></pre>
+<p><code>LocalBuilder.prepare()</code> generates the Dockerfile and, when enabled, the manifest and devcontainer files before handing the Dockerfile to <code>DockerBuilder</code>. Container validation is added only when <code>container=True</code> (dashed arrow).</p>
+<h3 id="backend-selection-and-delegation">Backend Selection and Delegation</h3>
+<pre class="mermaid"><code>flowchart LR
+
+    subgraph Consumers["Consumers"]
+        ConsumersList["DockerBuilder&lt;br/&gt;ContainerValidator&lt;br/&gt;RuntimeLauncher&lt;br/&gt;tutorial-sdk ci"]
     end
 
-    subgraph Validation_Layer ["Validation"]
-        subgraph Static_Checks ["Static Validators"]
-            AssetVal[AssetValidator]
-            NotebookVal[NotebookValidator]
-            DepVal[DependencyValidator]
-        end
-        ContainerVal[ContainerValidator]
-        ValidationReport[ValidationReport]
+    GetBackend[["get_backend()"]]
+    Consumers --&gt; GetBackend
+
+    subgraph Backends["ContainerBackend implementations"]
+        direction TD
+        SdkBackend["DockerSdkBackend"]
+        CliBackend["DockerCliBackend"]
+        SdkBackend -.-&gt;|"interactive shell runs&lt;br/&gt;BuildKit builds when CLI is available"| CliBackend
     end
 
-    subgraph Execution_Layer ["Runtime Execution"]
-        Launcher[RuntimeLauncher]
+    GetBackend --&gt;|"selects one"| Backends</code></pre>
+<p>Every container operation obtains its implementation of the <code>ContainerBackend</code> protocol through <code>get_backend()</code>. <code>DockerSdkBackend</code> delegates interactive shell runs and BuildKit-required builds to <code>DockerCliBackend</code> when the Docker CLI is available (dashed arrow).</p>
+<h3 id="diagnostics">Diagnostics</h3>
+<pre class="mermaid"><code>flowchart LR
+
+    subgraph Configuration["Configuration"]
+        direction LR
+        YAML[/"tutorial.yml"/]
+        Spec["TutorialSpec"]
+        YAML -.-&gt; Spec
     end
 
-    Scaffolder --&gt;|creates new project| Project
-    Importer --&gt;|imports existing project| Project
-    Importer -.-&gt;|discovers deps| Spec
+    subgraph Backend_Probing["Backend Probing &amp; Selection"]
+        direction TD
+        Backend_Status["BackendStatus&lt;br/&gt;(DockerSdkBackend + DockerCliBackend)"]
+        Preference[["preference_source()"]]
+        Selection["Selection"]
+        Backend_Status &amp; Preference --&gt; Selection
+    end
 
-    Spec --&gt; Project
-    Project --&gt;|.inspect| Resolver
+    DoctorCLI["tutorial-sdk doctor"]
+    Diagnose[["diagnose()"]]
+    DoctorReport(["DoctorReport"])
 
-    Project ---&gt;|.build| LocalBuilder
-    LocalBuilder --&gt; Generation_Layer
-    Generation_Layer -.-&gt; DockerBuilder
-    LocalBuilder --&gt; DockerBuilder
-    DockerBuilder --&gt; BuildResult
-
-    BuildResult -.-&gt;|image| Launcher
-    BuildResult -.-&gt;|image| ContainerVal
-
-    Project --&gt;|.validate| Validation_Layer
-    Project -.-&gt;|container=True| ContainerVal
-    AssetVal &amp; NotebookVal &amp; DepVal &amp; ContainerVal --&gt; ValidationReport
-
-    Project --&gt;|.run| Launcher    </code></pre>
+    DoctorCLI ---&gt; Diagnose
+    Spec -.-&gt;|"reads build.backend"| Diagnose
+    Diagnose --&gt; Backend_Probing
+    Backend_Status ---&gt; DoctorReport
+    Selection --&gt; DoctorReport</code></pre>
+<p><code>diagnose()</code> reads <code>build.backend</code> from <code>tutorial.yml</code> when present (dashed arrow), mirrors backend selection with <code>preference_source()</code>, and probes both <code>DockerSdkBackend</code> and <code>DockerCliBackend</code> directly instead of selecting one through <code>get_backend()</code>.</p>
+<h3 id="pipeline-layers-and-modules">Pipeline Layers and Modules</h3>
 <table>
 <thead>
 <tr>
@@ -1134,27 +1553,32 @@
 <tr>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><code>TutorialSpec</code></td>
-<td style="text-align: left;">Strongly-typed configuration schema parser implemented with Pydantic v2 models.</td>
+<td style="text-align: left;">Strongly-typed configuration schema implemented with Pydantic v2 models; <code>TutorialSpec.load</code> parses and validates <code>tutorial.yml</code>, <code>write</code> serializes it back, and <code>display_title</code>, <code>effective_image</code>, and <code>resolve_image()</code> supply spec-derived defaults.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Scaffold &amp; Import</strong></td>
 <td style="text-align: left;"><code>ProjectScaffolder</code></td>
-<td style="text-align: left;">Creates new tutorial projects from built-in templates (minimal, workshop, etc.).</td>
+<td style="text-align: left;">Creates new tutorial projects from built-in templates (<code>minimal</code>, <code>workshop</code>, etc.), writing <code>tutorial.yml</code> if absent and returning a <code>TutorialProject</code> instance.</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><code>ProjectImporter</code></td>
-<td style="text-align: left;">Imports existing projects by scanning directories for notebooks, scripts, data, and docs; auto-extracts and cross-references dependencies from imports, install commands, requirement files, and <code>pyproject.toml</code> metadata.</td>
+<td style="text-align: left;">Imports existing projects by scanning directories for notebooks, scripts, data, and docs; auto-extracts and cross-references dependencies from imports, install commands, requirement files, and <code>pyproject.toml</code> metadata; writes <code>tutorial.yml</code> if absent and returns a <code>TutorialProject</code> instance.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Orchestration</strong></td>
 <td style="text-align: left;"><code>TutorialProject</code></td>
-<td style="text-align: left;">Central API orchestrator managing configuration parsing, build delegation (via <code>LocalBuilder</code>), validation, and runtime execution.</td>
+<td style="text-align: left;">Central API orchestrator: loading (<code>load</code>), project creation (<code>init</code>, <code>init_from*</code>), resolution, build delegation (via <code>LocalBuilder</code>), validation, and runtime execution.</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><code>TutorialResolver</code></td>
-<td style="text-align: left;">Analyzes local filesystem structures, resolving relative path bounds and missing assets.</td>
+<td style="text-align: left;">Resolves declared content paths against the project root into a <code>ResolutionResult</code>, recording missing paths (and <code>missing_relative_paths</code>) and delegating <code>image</code> to <code>TutorialSpec.effective_image</code> (used by <code>resolve()</code>, <code>inspect()</code>, and <code>AssetValidator</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>ResolutionResult</code></td>
+<td style="text-align: left;">Represents the outcome of resolving a tutorial specification against a project root (resolved content paths, missing paths, and effective image tag).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Generation</strong></td>
@@ -1174,22 +1598,22 @@
 <tr>
 <td style="text-align: left;"><strong>Build</strong></td>
 <td style="text-align: left;"><code>LocalBuilder</code></td>
-<td style="text-align: left;">Orchestrates pre-build tasks (Dockerfile generation, manifest and devcontainer records) and delegates container compilation to <code>DockerBuilder</code>.</td>
+<td style="text-align: left;">Runs pre-build tasks in <code>prepare()</code> (always the Dockerfile; the manifest if <code>build.export_manifest</code>, the devcontainer if <code>build.export_devcontainer</code>) and delegates the image build to <code>DockerBuilder</code>, forwarding its <code>backend=</code> argument.</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><code>DockerBuilder</code></td>
-<td style="text-align: left;">Directs local platform container compilation, image tagging, and layer caching configuration.</td>
+<td style="text-align: left;">Resolves the build settings (image tag, Dockerfile, layer caching, platform), resolves the backend forwarded by <code>LocalBuilder</code> through <code>get_backend()</code>, and builds the image through it.</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><code>BuildResult</code></td>
-<td style="text-align: left;">Represents the outcome of a container build, encapsulating the compiled image tag, Dockerfile path, and build status.</td>
+<td style="text-align: left;">Represents the outcome of a container build, including the resulting image tag, Dockerfile path, image ID (native docker-py builds), and build status.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Validation</strong></td>
 <td style="text-align: left;"><code>AssetValidator</code></td>
-<td style="text-align: left;">Performs static checks on declared scripts, local datasets, and documents.</td>
+<td style="text-align: left;">Checks through <code>TutorialResolver</code> that every declared content path (notebooks, scripts, data, docs, exercises, solutions) exists.</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
@@ -1204,7 +1628,7 @@
 <tr>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><code>ContainerValidator</code></td>
-<td style="text-align: left;">Performs live sandbox container boot checks and JupyterLab verification hooks.</td>
+<td style="text-align: left;">Performs live sandbox container boot checks and JupyterLab verification hooks through the selected container backend when <code>container=True</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
@@ -1214,14 +1638,54 @@
 <tr>
 <td style="text-align: left;"><strong>Runtime Execution</strong></td>
 <td style="text-align: left;"><code>RuntimeLauncher</code></td>
-<td style="text-align: left;">Launches container environments locally, mapping host ports and optionally providing interactive shell access.</td>
+<td style="text-align: left;">Launches container environments locally through the selected container backend, mapping host ports and optionally providing interactive shell access.</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>RunResult</code></td>
+<td style="text-align: left;">Represents the outcome of a foreground container execution (image tag, equivalent <code>docker run</code> command, and exit code).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Container Backends</strong></td>
+<td style="text-align: left;"><code>get_backend</code></td>
+<td style="text-align: left;">Returns a supplied <code>ContainerBackend</code> instance unchanged; otherwise selects by <code>--backend</code>, <code>TUTORIAL_SDK_BACKEND</code>, <code>build.backend</code>, then auto-detection.</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>preference_source</code></td>
+<td style="text-align: left;">Applies the backend selection precedence (<code>--backend</code>, <code>TUTORIAL_SDK_BACKEND</code>, <code>build.backend</code>, <code>auto</code>) without instantiating a backend and reports which rule decided.</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>ContainerBackend</code></td>
+<td style="text-align: left;">Protocol for every container operation (build, push, detached and foreground runs, exec, logs, copy, removal). Nothing above it depends on Docker types.</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>DockerCliBackend</code></td>
+<td style="text-align: left;">Implements the protocol with the <code>docker</code> binary and is the only module that executes <code>docker</code> subprocesses. <code>DockerSdkBackend</code> requires it for shell runs and uses it for BuildKit-only builds when the CLI is available.</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>DockerSdkBackend</code></td>
+<td style="text-align: left;">Implements the protocol with docker-py and the Docker Engine API (optional <code>tutorial-sdk[docker]</code> extra).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Diagnostics</strong></td>
+<td style="text-align: left;"><code>diagnose</code></td>
+<td style="text-align: left;">Read-only environment check behind <code>tutorial-sdk doctor</code> (changes nothing: no container is started and nothing is built or removed). It probes both backends directly and mirrors <code>get_backend</code>'s selection through <code>preference_source</code>, reading <code>build.backend</code> from <code>tutorial.yml</code> when present.</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>DoctorReport</code></td>
+<td style="text-align: left;">The resulting report: usable backends, the selected backend and deciding rule, the Docker client, daemon, and endpoint each backend uses, whether the daemon serves the classic builder that docker-py builds with, and containers carrying tutorial-sdk's managed-container label.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="1-configuration-layer-specpy-configpy">1. Configuration Layer (<code>spec.py</code>, <code>config.py</code>)</h3>
 <ul>
-<li><strong><code>spec.py</code></strong>: Defines structured, strongly-typed schemas using <strong>Pydantic v2</strong> models (<code>TutorialSpec</code> and its nested sub-specifications).</li>
-<li><strong><code>config.py</code></strong>: Provides loading helpers (<code>load_config</code>) to parse declarative <code>tutorial.yml</code> specifications, performing strict field validation and custom schema checks.</li>
+<li><strong><code>spec.py</code></strong>: Defines structured, strongly-typed schemas using <strong>Pydantic v2</strong> models (<code>TutorialSpec</code> and its nested sub-specifications), along with spec-derived helpers (<code>display_title</code>, <code>effective_image</code>, <code>resolve_image()</code>, and <code>to_manifest_dict()</code>).</li>
+<li><strong><code>config.py</code></strong>: Defines <code>DEFAULT_CONFIG</code> (<code>tutorial.yml</code>) and <code>load_config</code>, a thin wrapper over <code>TutorialSpec.load</code>, which parses the YAML, validates it against the models, and raises <code>ConfigError</code> on failure.</li>
 </ul>
 <h3 id="2-scaffold-import-layer-scaffold">2. Scaffold &amp; Import Layer (<code>scaffold/</code>)</h3>
 <ul>
@@ -1239,8 +1703,8 @@
 <p>Authoritative names from <code>pyproject.toml</code>, install commands, and requirements files take precedence over AST-derived import names. For example, if a notebook has <code>import rhapsody</code> but the <code>pyproject.toml</code> declares <code>project.name = "rhapsody-py"</code>, only <code>rhapsody-py</code> appears in the final dependency list.</p>
 <h3 id="3-orchestration-layer-projectpy-resolverpy">3. Orchestration Layer (<code>project.py</code>, <code>resolver.py</code>)</h3>
 <ul>
-<li><strong><code>project.py</code></strong>: Defines <code>TutorialProject</code>, the primary programmatic API and central orchestrator of the SDK. It coordinates resolution, static and container validation, Dockerfile and configuration generation, compilation, and environment executions. Provides <code>init_from()</code>, <code>init_from_url()</code>, and <code>init_from_github()</code> class methods for importing existing projects.</li>
-<li><strong><code>resolver.py</code></strong>: Defines <code>TutorialResolver</code> and <code>ResolvedTutorialProject</code>. It analyzes declared content assets against the physical filesystem layout, resolving project-relative paths and tracking missing resources before triggering validation or compilation steps.</li>
+<li><strong><code>project.py</code></strong>: Defines <code>TutorialProject</code>, the primary programmatic API and central orchestrator of the SDK. It coordinates resolution, static and optional container validation, build-artifact generation and image builds (via <code>LocalBuilder</code>), and runtime execution. Provides <code>load()</code> for an existing <code>tutorial.yml</code>, <code>init()</code> for a new project (the <code>minimal</code> template via <code>ProjectScaffolder</code>), and <code>init_from()</code>, <code>init_from_url()</code>, and <code>init_from_github()</code> for importing existing projects (via <code>ProjectImporter</code>). <code>build()</code>, <code>validate()</code>, and <code>run()</code> accept an optional <code>backend=</code> keyword (a backend name or a <code>ContainerBackend</code> instance).</li>
+<li><strong><code>resolver.py</code></strong>: Defines <code>TutorialResolver</code> and <code>ResolutionResult</code>. It resolves declared content paths against the project root, records the missing ones (including <code>missing_relative_paths</code>), and exposes <code>image</code> by delegating to <code>TutorialSpec.effective_image</code> (<code>build.image</code> or <code>&lt;name&gt;:latest</code>). <code>TutorialProject.resolve()</code>, <code>TutorialProject.inspect()</code>, and <code>AssetValidator</code> use it; image-tag consumers (<code>DockerBuilder</code>, <code>RuntimeLauncher</code>, <code>ContainerValidator</code>, <code>TutorialSpec.to_manifest_dict()</code>, and <code>tutorial-sdk ci</code>) resolve tags directly via <code>TutorialSpec.resolve_image()</code>.</li>
 </ul>
 <h3 id="4-generation-layer-generator">4. Generation Layer (<code>generator/</code>)</h3>
 <ul>
@@ -1250,19 +1714,139 @@
 </ul>
 <h3 id="5-build-layer-builder">5. Build Layer (<code>builder/</code>)</h3>
 <ul>
-<li><strong><code>docker.py</code></strong>: Defines <code>BuildResult</code> and the <code>DockerBuilder</code> helper, executing container builds locally using standard docker build tooling, handling user platform settings, layer caches, tag outputs, and compilation error capture.</li>
-<li><strong><code>local.py</code></strong>: Features <code>LocalBuilder</code>, orchestrating pre-build tasks (generating the target Dockerfile and any required manifest or devcontainer records) in order to package and prep resources cleanly before launching compilation executors.</li>
+<li><strong><code>docker.py</code></strong>: Defines <code>BuildResult</code> and the <code>DockerBuilder</code> adapter, which resolves the image tag, Dockerfile, layer-cache, and platform settings and builds the image through the selected container backend. Backend failures are reported as <code>BuildError</code>.</li>
+<li><strong><code>local.py</code></strong>: Defines <code>LocalBuilder</code>. Its <code>prepare()</code> always writes the Dockerfile (<code>build.dockerfile</code>), writes <code>tutorial-manifest.json</code> when <code>build.export_manifest</code> is set (the default), and writes <code>.devcontainer/devcontainer.json</code> when <code>build.export_devcontainer</code> is set (off by default). <code>build()</code> accepts the <code>backend=</code> argument (a backend name or a <code>ContainerBackend</code> instance), runs <code>prepare()</code>, and then hands off to <code>DockerBuilder</code>, forwarding the backend; <code>DockerBuilder</code> is only ever called from <code>LocalBuilder</code>.</li>
 </ul>
 <h3 id="6-validation-layer-validator">6. Validation Layer (<code>validator/</code>)</h3>
 <ul>
 <li><strong><code>assets.py</code> / <code>notebooks.py</code> / <code>dependencies.py</code></strong>: Run static inspections on local file references, scan Jupyter Notebook nodes for pre-existing run execution tracebacks or exceptions, and evaluate target python dependency sets against imports.</li>
-<li><strong><code>container.py</code></strong>: Powers live, containerized validation checks by launching built images asynchronously in the background and executing verification suites inside (e.g., verifying that JupyterLab launches successfully).</li>
+<li><strong><code>container.py</code></strong>: Powers live, containerized validation checks by starting built images in the background through the selected container backend and executing verification suites inside (e.g., verifying that JupyterLab launches successfully). See <a href="#the-container-validation-model">The Container Validation Model</a>.</li>
 <li><strong><code>report.py</code></strong>: Formulates structured validation outputs, combining specific <code>ValidationCheck</code> instances into a unified <code>ValidationReport</code>.</li>
 </ul>
 <h3 id="7-runtime-execution-layer-runtime">7. Runtime Execution Layer (<code>runtime/</code>)</h3>
 <ul>
-<li><strong><code>launcher.py</code></strong>: Implements <code>RuntimeLauncher</code>, which maps host ports and executes container runtime engines locally, spinning up active environments with interactive JupyterLab servers or fallback terminal sessions.</li>
+<li><strong><code>launcher.py</code></strong>: Implements <code>RuntimeLauncher</code>, which runs the tutorial image in the foreground through the selected container backend, mapping host ports and starting either the image's entrypoint (JupyterLab by default) or an interactive shell. See <a href="#foreground-runs-and-stop-policy">Foreground Runs and Stop Policy</a>.</li>
 </ul>
+<h3 id="8-container-backend-layer-backend">8. Container Backend Layer (<code>backend/</code>)</h3>
+<ul>
+<li><strong><code>__init__.py</code></strong>: <code>get_backend()</code>, the single entry point through which <code>DockerBuilder</code>, <code>ContainerValidator</code>, <code>RuntimeLauncher</code>, and the <code>ci</code> command obtain a backend; <code>preference_source()</code>, which applies the same precedence without loading a backend and reports which rule decided; <code>BACKEND_CHOICES</code>. Importing the package never imports docker-py.</li>
+<li><strong><code>base.py</code></strong>: The <code>ContainerBackend</code> protocol, the result types exchanged across it (<code>ImageBuildResult</code>, <code>ImagePushResult</code>, <code>ContainerHandle</code>, <code>ExecResult</code>, <code>RunExit</code>), the diagnostic types (<code>BackendInfo</code>, <code>ManagedContainer</code>), and the helpers shared by both backends so their behavior cannot drift (<code>observe_running</code>, <code>trap_signals</code>, <code>STOP_GRACE</code>, <code>STOP_HINT</code>, <code>MANAGED_LABEL</code>).</li>
+<li><strong><code>errors.py</code></strong>: Backend failures (<code>ImageBuildFailed</code>, <code>ImagePushFailed</code>, <code>ContainerStartFailed</code>, <code>CopyFailed</code>). They derive from <code>tutorial_sdk.errors.BackendError</code>, like <code>BackendUnavailableError</code>.</li>
+<li><strong><code>docker_cli.py</code></strong>: <code>DockerCliBackend</code>, built on the <code>docker</code> binary. It is the only module in the SDK that runs <code>docker</code> (enforced by a test).</li>
+<li><strong><code>docker_sdk.py</code></strong>: <code>DockerSdkBackend</code>, built on docker-py. docker-py is imported lazily, and every docker-py, <code>requests</code>, and <code>urllib3</code> error is translated into the backend error types, so no docker-py type escapes this module.</li>
+</ul>
+<h3 id="9-diagnostics-doctorpy">9. Diagnostics (<code>doctor.py</code>)</h3>
+<ul>
+<li><strong><code>doctor.py</code></strong>: <code>diagnose()</code> builds the <code>DoctorReport</code> printed by <a href="../cli/#doctor"><code>tutorial-sdk doctor</code></a>. It changes nothing: no container is started and nothing is built or removed (the <code>docker-sdk</code> classic-builder probe sends a <code>FROM scratch</code> build request, which the builder rejects).</li>
+</ul>
+<hr />
+<h2 id="container-backends">Container Backends</h2>
+<p>Every container operation — building and pushing images, container validation, and <code>tutorial-sdk run</code> — goes through a <strong>container backend</strong>. Two backends implement the same <code>ContainerBackend</code> protocol, and a contract test suite runs against both so they stay equivalent:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Backend</th>
+<th style="text-align: left;">Talks to Docker through</th>
+<th style="text-align: left;">Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>docker-cli</code></td>
+<td style="text-align: left;">the <code>docker</code> command-line client</td>
+<td style="text-align: left;">the <code>docker</code> binary on <code>PATH</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>docker-sdk</code></td>
+<td style="text-align: left;">docker-py and the Docker Engine API</td>
+<td style="text-align: left;"><code>pip install 'tutorial-sdk[docker]'</code> and a daemon that answers a ping</td>
+</tr>
+</tbody>
+</table>
+<p>Public APIs, validation check names, and the SDK's own message text are the same with either backend; text that comes from Docker (daemon errors, build output) is backend-specific.</p>
+<h3 id="backend-selection">Backend Selection</h3>
+<p>The backend is chosen per command, by the first of these rules that names one:</p>
+<ol>
+<li>the <code>--backend</code> option of <code>build</code>, <code>validate --container</code>, <code>run</code>, <code>ci</code>, and <code>doctor</code> (or the <code>backend=</code> argument in the Python API);</li>
+<li>the <code>TUTORIAL_SDK_BACKEND</code> environment variable;</li>
+<li>the <code>build.backend</code> field of <code>tutorial.yml</code>;</li>
+<li>auto-detection (<code>auto</code>).</li>
+</ol>
+<p>At every level <code>auto</code>, or no value, means "no preference" and defers to the next rule, so <code>--backend auto</code> does not override <code>TUTORIAL_SDK_BACKEND</code>. A value other than <code>auto</code>, <code>docker-cli</code>, or <code>docker-sdk</code> is a configuration error (an unknown <code>build.backend</code> is already rejected when <code>tutorial.yml</code> is loaded). Auto-detection uses <code>docker-sdk</code> when docker-py is installed and the daemon answers a ping, and otherwise <code>docker-cli</code> when the <code>docker</code> binary is on <code>PATH</code>; if neither works, the command fails with an error explaining both. There is no fallback from a backend chosen explicitly: <code>docker-sdk</code> pings the daemon when it is selected, so the command fails at once if the daemon does not answer, while <code>docker-cli</code> only needs the <code>docker</code> binary and reports an unreachable daemon when it first runs a Docker command.</p>
+<p>In the Python API, <code>backend=</code> also accepts a ready <code>ContainerBackend</code> instance, which is used as is (the environment variable and <code>build.backend</code> are not consulted). This is how tests and embedding applications run the SDK without Docker.</p>
+<p><code>tutorial-sdk doctor</code> shows which backend a command would select and which rule decided; see <a href="../cli/#doctor"><code>doctor</code></a>.</p>
+<h3 id="native-vs-delegated-docker-sdk-operations">Native vs. Delegated <code>docker-sdk</code> Operations</h3>
+<p><code>DockerSdkBackend</code> builds and pushes images, runs container validation, and runs <code>tutorial-sdk run</code> through the Docker Engine API, without the <code>docker</code> binary. Two cases go through the Docker CLI instead:</p>
+<ul>
+<li><strong><code>run --shell</code></strong> always needs the Docker CLI, because docker-py cannot attach a terminal. Without the <code>docker</code> binary, the command fails and says so (selecting <code>--backend docker-cli</code> would not help, since it needs the same binary).</li>
+<li>
+<p><strong>Dockerfiles that need BuildKit.</strong> The Engine API build endpoint that docker-py uses runs Docker's <em>classic</em> builder, which does not understand BuildKit features. Dockerfiles that use them are built through the Docker CLI when the <code>docker</code> binary is installed; otherwise the build is attempted natively, where the classic builder rejects it (for example <code>the --mount option requires BuildKit</code>) or, for directives it ignores such as <code># syntax=</code>, builds it without BuildKit's semantics. The features detected are:</p>
+<ul>
+<li>parser directives (<code># syntax=...</code>, <code># check=...</code>);</li>
+<li>BuildKit-only <code>RUN</code>/<code>COPY</code>/<code>ADD</code> flags: <code>--mount</code>, <code>--network</code>, <code>--security</code>, <code>--secret</code>, <code>--ssh</code>, <code>--link</code>, <code>--chmod</code>, <code>--parents</code>, <code>--exclude</code>, <code>--checksum</code>, <code>--keep-git-dir</code>, <code>--unpack</code>;</li>
+<li>heredocs (<code>RUN &lt;&lt;EOF</code>);</li>
+<li>the automatic platform arguments (<code>$BUILDPLATFORM</code>, <code>$TARGETPLATFORM</code>, <code>$TARGETARCH</code>, etc.).</li>
+</ul>
+<p>Dockerfiles generated by <code>DockerfileGenerator</code> never need BuildKit, so routing is only triggered by <code>build.custom_sections</code> snippets or hand-written Dockerfiles. The detection is conservative: a false positive only means the build runs through the Docker CLI.</p>
+</li>
+</ul>
+<p>With docker-py, the daemon is found through <code>DOCKER_HOST</code>; when it is unset and the default socket does not answer, the current Docker context's endpoint is used (Docker Desktop, Colima, OrbStack). See <a href="../troubleshooting/#docker-py-cannot-find-the-daemon">Troubleshooting</a>.</p>
+<h3 id="builds">Builds</h3>
+<ul>
+<li><strong>Output.</strong> Builds are silent by default, as they always were. <code>--build-output</code> (or <code>log_callback=</code> in the Python API) prints each line of build output as it is produced. When a build fails without <code>--build-output</code>, the error message (<code>Build error:...</code>) contains the build output; with it, the output has already been shown and the message is short (<code>Docker build failed</code> with the CLI backend, the builder's error with the docker-py backend).</li>
+<li><strong>Log format differs by backend.</strong> The docker-py backend uses the classic builder (<code>Step 1/4 : FROM ...</code>, <code>---&gt; 3f2a...</code>), the Docker CLI typically uses BuildKit, the default builder of current Docker releases (<code>#1 [internal] load build definition...</code>). Neither is parsed by the SDK, so do not depend on either format.</li>
+<li><strong><code>BuildResult.digest</code></strong> is the built image ID (<code>sha256:...</code>) for native docker-py builds, and <code>None</code> with the CLI backend (including builds the docker-py backend routes through the Docker CLI).</li>
+<li>Classic and BuildKit builds of the same Dockerfile produce different image IDs, and therefore different pushed digests. Nothing in the SDK compares them across backends.</li>
+</ul>
+<h3 id="pushes">Pushes</h3>
+<p><code>tutorial-sdk ci --push</code> pushes through the same backend that built the image. Registry credentials come from the Docker configuration and credential helpers (<code>docker login</code>), as for <code>docker push</code>, with either backend. A tag without a version pushes <code>:latest</code>. The reported digest is the part after <code>@</code> of the image's first repository digest; both backends read the same daemon field, so they agree.</p>
+<h3 id="foreground-runs-and-stop-policy">Foreground Runs and Stop Policy</h3>
+<p><code>tutorial-sdk run</code> runs the container in the foreground: its output goes to the terminal, and the container is removed when it exits, including after an interrupt. Both backends apply the same stop policy:</p>
+<ol>
+<li>The first Ctrl-C prints <code>Stopping container (interrupt again to force)...</code> and asks the container to stop.</li>
+<li>A container that is still running 10 seconds later, or when Ctrl-C is pressed again, is killed and removed.</li>
+</ol>
+<p>How the end of the run is reported differs:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><code>docker-cli</code></th>
+<th style="text-align: left;"><code>docker-sdk</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>First Ctrl-C</strong></td>
+<td style="text-align: left;">The terminal delivers it to the <code>docker</code> client, which forwards it to the container.</td>
+<td style="text-align: left;">Forwarded to the container by the SDK; <code>SIGTERM</code> sent to <code>tutorial-sdk</code> is forwarded too.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Forced stop</strong></td>
+<td style="text-align: left;"><code>docker rm -f &lt;container&gt;</code></td>
+<td style="text-align: left;">The container is killed, then removed.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Result</strong></td>
+<td style="text-align: left;">The run ends with a <code>KeyboardInterrupt</code>.</td>
+<td style="text-align: left;">The command exits with the container's exit code (no traceback).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Daemon error before the container starts</strong></td>
+<td style="text-align: left;"><code>docker run</code>'s message and exit code (<code>125</code>).</td>
+<td style="text-align: left;"><code>Error response from daemon:...</code> and exit code <code>125</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><code>run --shell</code> always goes through the Docker CLI, so with <code>docker-sdk</code> it behaves as in the <code>docker-cli</code> column.</p>
+<p>The CLI backend identifies the container through a container-ID file (<code>docker run --cidfile</code>), so it can remove a container that ignores Ctrl-C. If removal fails it prints <code>Warning: could not remove container &lt;id&gt;:...</code> (or <code>Warning: could not identify the container started by `docker run`</code>) and the interrupt still propagates; <code>tutorial-sdk doctor</code> then lists the container. <code>RunResult.command</code> always reports the plain equivalent command, <code>docker run --rm [-p HOST:CONTAINER] [-it --entrypoint /bin/sh] IMAGE</code>, whichever backend ran it.</p>
+<p>With <code>--shell</code>, the terminal is in raw mode, so Ctrl-C is a keystroke for the container's shell, not an interrupt for <code>tutorial-sdk</code>; leave the shell with <code>exit</code>.</p>
+<p>With the docker-py backend, the container's output is read from its logs, so it needs a logging driver that can be read back (the default <code>json-file</code> and <code>local</code> drivers can; <code>none</code> cannot, in which case one warning is printed and the exit code is still returned).</p>
+<h3 id="managed-container-label">Managed-Container Label</h3>
+<p>Containers started by <code>tutorial-sdk run</code> carry the label <code>org.bnl-peso-hub.tutorial-sdk.managed=true</code>, on both backends. The label marks ownership: it lets <code>tutorial-sdk doctor</code> (and you) find containers started by tutorial-sdk without relying on their names, for example one left running because the <code>tutorial-sdk</code> process was killed with SIGKILL:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>ps<span class="w"> </span>--all<span class="w"> </span>--filter<span class="w"> </span><span class="nv">label</span><span class="o">=</span>org.bnl-peso-hub.tutorial-sdk.managed<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<p>A labelled container is not necessarily orphaned — a <code>tutorial-sdk run</code> may still be using it. Containers started by container validation are not labelled; they are named <code>tutorial-sdk-val-&lt;name&gt;</code> and the next validation of the same project removes a leftover one.</p>
 <hr />
 <h2 id="the-container-validation-model">The Container Validation Model</h2>
 <p>A major architectural pillar of <code>tutorial-sdk</code> is the live <strong>Container Validation</strong> system. Unlike standard static linters, the validation pipeline operates on two distinct layers:</p>
@@ -1273,11 +1857,14 @@
 <li><strong>Stored Notebook Checks</strong>: Parses notebook JSON fields to check for existing cell execution exceptions or stack traces.</li>
 </ol>
 <h3 id="live-container-validation">Live Container Validation</h3>
-<p>When <code>--container</code> is triggered, or during CI in <code>test</code> / <code>all</code> modes after a build:
-1. Spawns the built Docker container asynchronously in the background (<code>docker run -d</code>).
-2. Confirms that the environment boots successfully and registers the running process.
-3. Spawns an internal execution hook inside the container (<code>docker exec ... jupyter lab --version</code>) to verify that the core JupyterLab suite is fully installed and available.
-4. Cleans up all generated resources safely under all circumstances.</p>
+<p>When <code>--container</code> is triggered, or during CI in <code>test</code> / <code>all</code> modes after a build, the selected container backend:</p>
+<ol>
+<li>Starts the built image in the background as <code>tutorial-sdk-val-&lt;name&gt;</code>, removing a stale container of that name first. A container that cannot be started fails the <code>container.start</code> check.</li>
+<li>Watches the container for a 2-second observation window. If it stops during the window, <code>container.start</code> fails immediately and the report includes the container's logs (stderr, or stdout when stderr is empty). There is no fixed sleep: a crashing container is reported as soon as it exits, and a healthy one passes when the window ends.</li>
+<li>Runs <code>jupyter lab --version</code> inside the container. The <code>container.jupyterlab</code> check passes with the reported version, or fails with the command's error output.</li>
+<li>Removes the container in every case.</li>
+</ol>
+<p>The check names (<code>container.start</code>, <code>container.jupyterlab</code>) and messages are the same with both backends. If no backend is available, <code>validate --container</code> fails with <code>Docker is not installed or not on PATH.</code> — <code>tutorial-sdk doctor</code> shows the underlying reason.</p>
 <hr />
 <h2 id="extension-escape-hatches">Extension &amp; Escape Hatches</h2>
 <p>The SDK provides controlled override blocks for custom steps, allowing authors to inject customized commands into generated Dockerfiles without having to modify the generated files by hand:</p>
@@ -1287,7 +1874,7 @@
 <span class="w">    </span><span class="nt">after_dependencies</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker/after-deps.Dockerfile</span>
 <span class="w">    </span><span class="nt">before_entrypoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker/before-entry.Dockerfile</span>
 </code></pre></div>
-These snippets are safely read by <code>DockerfileGenerator</code> and seamlessly compiled into the final Dockerfile generation pipeline.</p>
+These snippets are safely read by <code>DockerfileGenerator</code> and seamlessly compiled into the final Dockerfile generation pipeline. With the docker-py backend, a snippet that uses BuildKit features routes the build through the Docker CLI (see <a href="#native-vs-delegated-docker-sdk-operations">Native vs. Delegated <code>docker-sdk</code> Operations</a>).</p>
 
 
 
@@ -1345,10 +1932,10 @@ These snippets are safely read by <code>DockerfileGenerator</code> and seamlessl
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.tracking", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.tracking", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../assets/javascripts/tables.js"></script>
       
