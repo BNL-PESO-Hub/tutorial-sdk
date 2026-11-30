@@ -1,13 +1,21 @@
-Developed by the SWING Lab
+Developed by SWING Lab
 (Scientific Workflow Infrastructure for Next-Generation Computational Science)
 
 Computational Science Department (CSD)
 Brookhaven National Laboratory (BNL)
 
-Copyright (c) 2026 SWING Lab
+Copyright (c) 2026, Brookhaven Science Associates, LLC
 
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this software except in compliance with the License.
+This software was developed by Brookhaven Science Associates, LLC
+under Contract No. DE-SC0012704 with the U.S. Department of Energy.
+The United States Government retains certain rights in this software
+under the terms of the contract.
 
-Redistributions, modifications, and derivative works should retain
-this notice and acknowledge the original source of the software.
+Except where otherwise noted, this software is distributed under
+the BSD 3-Clause License. See the LICENSE file for the applicable
+terms and conditions, including notice-retention requirements.
+
+No rights to use the names, trademarks, or logos of Brookhaven
+National Laboratory, Brookhaven Science Associates, LLC, or other
+organizations are granted except as expressly authorized by the
+respective rights holders.

@@ -21,7 +21,7 @@ authors:
 
 runtime:
   language: python
-  python: "3.11"
+  python: "3.12"
   kernel: python3
   jupyterlab: true
   expose_port: 8888
@@ -57,12 +57,13 @@ content:
 build:
   dockerfile: Dockerfile
   image: advanced-data-science:latest
-  base_image: python:3.11-slim
+  base_image: python:3.12-slim
   copy_repo: true
   preexecute_notebooks: false
   export_devcontainer: true
   export_manifest: true
   cache: true
+  backend: auto   # auto | docker-cli | docker-sdk; omit for auto
   custom_sections:
     before_dependencies: docker/before-deps.Dockerfile
     after_dependencies: docker/after-deps.Dockerfile
@@ -89,7 +90,7 @@ Top-level configuration keys describing general package details.
 
 | Field | Type | Default | Description |
 | :--- | :---: | :---: | :--- |
-| `name` | `str` | *required* | Machine name of the tutorial (used for file structures and image tags). *Must not be empty.* |
+| `name` | `str` | *required* | Machine name of the tutorial (used for file structures and image tags). *Must not be empty, start with `-`/`.`, or contain `..`, path separators, or control characters.* |
 | `version` | `str` | `"0.1.0"` | Current version of the tutorial package. |
 | `title` | `str` | `None` | Display title exposed in generated metadata. *Fallbacks to `name` if omitted.* |
 | `description` | `str` | `""` | A brief explanation summarizing the tutorial. |
@@ -104,7 +105,7 @@ Defines target execution platforms and options for the container environment.
 | Field | Type | Default | Description |
 | :--- | :---: | :---: | :--- |
 | `language` | `str` | `"python"` | Main programming language used in the tutorial. *Note: Currently always "python".* |
-| `python` | `str` | `"3.11"` | Python version configured in package environments. *Note: Currently informational; the python version is defined by the base image.* |
+| `python` | `str` | `"3.12"` | Python version configured in package environments. *Note: Currently informational; the python version is defined by the base image.* |
 | `kernel` | `str` | `"python3"` | Default registered Jupyter kernel name. *Note: Currently informational; defaults to "python3".* |
 | `jupyterlab` | `bool` | `True` | Exposes the configured runtime port in the generated Dockerfile when true. Declare `jupyterlab` in `dependencies.pip`, or provide it in the base image, when using a JupyterLab entrypoint or container validation. |
 | `expose_port` | `int` | `8888` | Main network port exposed by the container runtime. |
@@ -119,7 +120,7 @@ System and package library dependencies that are built into the image.
 | `apt` | `list[str]` | `[]` | Debian package requirements (e.g. `git`, `curl`, `g++`) installed via **apt**. |
 | `pip` | `list[str]` | `[]` | Python libraries (e.g., `numpy`, `pandas`) installed via **pip**. |
 | `conda` | `list[str]` | `[]` | Packages intended for installation via **conda**. The current Dockerfile generator records these as comments unless the selected base image and custom sections provide conda support. |
-| `local` | `list[str]` | `[]` | Local paths to install via **pip** in editable/development mode (e.g., `.`). |
+| `local` | `list[str]` | `[]` | Local paths installed via **pip** (`python -m pip install --no-cache-dir <path>`) after copying repository/content files (pass `"-e ."` if editable installation is desired). |
 
 ---
 
@@ -143,26 +144,27 @@ Configures build generation behaviors, targets, and caching.
 | Field | Type | Default | Description |
 | :--- | :---: | :---: | :--- |
 | `dockerfile` | `str` | `"Dockerfile"` | Path where the generated Dockerfile should be written. |
-| `image` | `str` | `None` | Target container image tag name to compile or publish. |
-| `base_image` | `str` | `"python:3.11-slim"` | The target **Docker base image** to build on top of. |
+| `image` | `str` | `None` | Target container image tag name to compile or publish. *Falls back to `<name>:latest` if omitted (unless overridden via `--image` / `image=`).* |
+| `base_image` | `str` | `"python:3.12-slim"` | The target **Docker base image** to build on top of. |
 | `copy_repo` | `bool` | `True` | Copies the entire source repository to `/workspace` when true. When false, only declared content paths are copied. |
 | `preexecute_notebooks`| `bool` | `False` | Performs build-time notebook pre-execution. *Note: Future feature (not currently in use).* |
 | `export_devcontainer` | `bool` | `False` | Generates a corresponding `.devcontainer/devcontainer.json` configuration. |
 | `export_manifest` | `bool` | `True` | Automatically outputs `tutorial-manifest.json` on build execution. |
-| `cache` | `bool` | `True` | Directs the builder to utilize standard Docker layer caching. |
-| `custom_sections` | `DockerfileSections` | `n/a (empty)` | Relates custom Dockerfile snippet files: `before_dependencies`, `after_dependencies`, `before_entrypoint`. |
+| `cache` | `bool` | `True` | Directs the builder to utilize standard Docker layer caching. Used by `build`; `ci` caches unless `--no-cache` is given, whatever this field says. |
+| `backend` | `str` | `None` (unset) | Container backend used by `build`, `validate --container`, `run`, and `ci`: `"auto"`, `"docker-cli"`, or `"docker-sdk"`. Unset means `auto` and is left out of files written by `init` and `add`. The `--backend` option and the `TUTORIAL_SDK_BACKEND` environment variable take precedence. Any other value is a configuration error when the file is loaded. `tutorial-sdk` versions without container backends reject the field, so set it only when needed. See [Choosing a Container Backend](cli.md#choosing-a-container-backend). |
+| `custom_sections` | `DockerfileSections` | `n/a (empty)` | References custom Dockerfile snippet files: `before_dependencies`, `after_dependencies`, `before_entrypoint`. |
 
 ---
 
 ### 6. `validation`
-Enables individual testing metrics.
+Controls local and container-based validation checks.
 
 | Field | Type | Default | Description |
 | :--- | :---: | :---: | :--- |
 | `execute_notebooks` | `bool` | `False` | Enables notebook compilation executions. *Note: Future feature (not currently in use).* |
 | `check_imports` | `bool` | `True` | Checks whether import-like pip dependencies are importable in the current Python environment. Missing imports are reported as warnings. |
 | `check_links` | `bool` | `True` | Reserved for link checks. *Note: Future feature (not currently in use).* |
-| `require_clean_execution` | `bool` | `True` | Rejects notebooks that contain pre-existing cell execution traces or stack errors. |
+| `require_clean_execution` | `bool` | `True` | Rejects declared notebooks containing stored error outputs (`output_type == "error"`) or invalid JSON. |
 
 ---
 
