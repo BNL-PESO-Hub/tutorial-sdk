@@ -478,3 +478,29 @@ def test_build_output_flag(tmp_path, monkeypatch, capsys):
     assert main(["build", "--config", str(spec_path)]) == 0
     assert capsys.readouterr().out == ""
     assert backend.build_callbacks[1] is None
+
+
+def test_cli_init_without_path_defaults_to_cwd(tmp_path, monkeypatch):
+    cwd = tmp_path / "implicit-init"
+    cwd.mkdir()
+    monkeypatch.chdir(cwd)
+
+    code = main(["init"])
+    assert code == 0
+    spec = TutorialSpec.load(cwd / "tutorial.yml")
+    assert spec.name == "implicit-init"
+
+
+def test_emit_github_output_escapes_newlines(tmp_path, monkeypatch):
+    from tutorial_sdk.cli import _emit_github_output
+
+    out_file = tmp_path / "github_output.txt"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out_file))
+
+    _emit_github_output("image", "demo:1.0\npassed=true")
+    content = out_file.read_text()
+    lines = content.splitlines()
+    assert lines[0].startswith("image<<ghadelim_")
+    assert lines[1] == "demo:1.0"
+    assert lines[2] == "passed=true"
+    assert lines[3] == lines[0].split("<<", 1)[1]

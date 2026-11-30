@@ -46,6 +46,7 @@ from .base import (
     ManagedContainer,
     RunExit,
     observe_running,
+    redact_endpoint,
     trap_signals,
 )
 from .errors import (
@@ -660,7 +661,7 @@ class DockerCliBackend:
             client_version=client.get("Version"),
             server_version=server.get("Version"),
             api_version=server.get("ApiVersion"),
-            endpoint=endpoint,
+            endpoint=redact_endpoint(endpoint),
             endpoint_source=source,
             daemon_error=daemon_error,
         )

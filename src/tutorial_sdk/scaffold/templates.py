@@ -63,7 +63,7 @@ class ProjectScaffolder:
         cfg = _TEMPLATE_CONFIGS[template]
         root = Path(path)
         root.mkdir(parents=True, exist_ok=True)
-        project_name = name or root.name or "my-tutorial"
+        project_name = name or root.name or root.resolve().name or "my-tutorial"
 
         # Create directories.
         for dirname in cfg.get("dirs", []):

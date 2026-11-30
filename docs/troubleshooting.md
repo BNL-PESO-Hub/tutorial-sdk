@@ -44,9 +44,11 @@ its daemon is not reachable, the Docker CLI backend is still selected: the
 `The 'docker-sdk' backend is not available: <exception>. Install the optional
 dependency with pip install 'tutorial-sdk[docker]'.` means docker-py is not
 installed in the environment that runs `tutorial-sdk`. With `auto`, this is
-not an error: the Docker CLI is used instead. It is only reported when
-`docker-sdk` was selected explicitly (`--backend`, `TUTORIAL_SDK_BACKEND`,
-or `build.backend`).
+not an error: the Docker CLI is used instead. It is only reported by `build`,
+`run`, and `ci` when `docker-sdk` was selected explicitly (`--backend`,
+`TUTORIAL_SDK_BACKEND`, or `build.backend`); `validate --container` always
+reports `Docker is not installed or not on PATH.` when no backend can be
+loaded.
 
 ## `docker-py` Cannot Find the Daemon
 
@@ -58,10 +60,16 @@ current context's endpoint (`DOCKER_CONTEXT`, or the current context in the
 Docker configuration) when `DOCKER_HOST` is unset and the default socket does
 not answer, so both backends reach the same daemon.
 
-The fallback only applies to contexts with a plain (non-TLS) endpoint. For a
-TLS context, set `DOCKER_HOST` (and `DOCKER_TLS_VERIFY` / `DOCKER_CERT_PATH`)
-yourself, or use `--backend docker-cli`. `doctor` prints the endpoint each
-backend uses and its source (`DOCKER_HOST`, `context <name>`, or `default`).
+The fallback only applies when the default socket does not answer and the
+context uses a plain (non-TLS) endpoint. If two Docker daemons run at once on
+the same host — one on `/var/run/docker.sock` and another in a Docker context —
+with `DOCKER_HOST` unset, `docker-sdk` connects to `/var/run/docker.sock`
+while CLI-delegated operations follow the context; set `DOCKER_HOST` to the
+context's socket or pass `--backend docker-cli` so every step reaches the same
+daemon. For a TLS context, set `DOCKER_HOST` (and `DOCKER_TLS_VERIFY` /
+`DOCKER_CERT_PATH`) yourself, or use `--backend docker-cli`. `doctor` prints
+the endpoint each backend uses and its source (`DOCKER_HOST`, `context <name>`,
+or `default`).
 
 If `DOCKER_HOST` points to an address that silently drops connections, `auto`
 waits up to docker-py's 60-second client timeout before falling back to the

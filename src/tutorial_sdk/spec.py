@@ -154,6 +154,15 @@ class TutorialSpec(BaseModel):
         cleaned = value.strip()
         if not cleaned:
             raise ValueError("name must not be empty")
+        if (
+            cleaned.startswith(("-", "."))
+            or ".." in cleaned
+            or any(ch in cleaned for ch in ("/", "\\", "\r", "\n", "\x00"))
+        ):
+            raise ValueError(
+                "name must not start with '-'/'.', contain '..' or "
+                "path separators, or include control characters"
+            )
         return cleaned
 
     @property
@@ -226,7 +235,7 @@ class TutorialSpec(BaseModel):
 
         Args:
             image: Override image tag.  Falls back to
-                :attr:`effective_image`.
+                ``effective_image``.
 
         Returns:
             Dictionary suitable for JSON serialisation.

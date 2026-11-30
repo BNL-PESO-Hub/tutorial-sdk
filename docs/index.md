@@ -21,8 +21,9 @@ the `docker` extra:
 pip install 'tutorial-sdk[docker]'
 ```
 
-The base install needs only `pydantic` and `PyYAML`; configuration,
-scaffolding, Dockerfile generation, and static validation work without Docker.
+The base install needs only `pydantic` and `PyYAML` (plus `tomli` on Python
+3.10); configuration, scaffolding, Dockerfile generation, and static validation
+work without Docker.
 
 ### Choosing a Container Backend
 

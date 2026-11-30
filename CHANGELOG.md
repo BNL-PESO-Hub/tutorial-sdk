@@ -5,7 +5,7 @@ All notable changes to `tutorial-sdk` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.2.0] - 2026-11-NN
+## [0.2.0] - 2026-11-30
 
 Container operations now run through a pluggable backend layer supporting both
 the Python Docker SDK (`docker-py`) and the Docker CLI. Existing public APIs
@@ -23,6 +23,15 @@ backward-compatible.
   `RunExit`), diagnostic types (`BackendInfo`, `ManagedContainer`), and backend
   exceptions (`BackendError`, `BackendUnavailableError`, `ImageBuildFailed`,
   `ImagePushFailed`, `ContainerStartFailed`, `CopyFailed`).
+- **Expanded top-level Python API and template initialization**:
+  `TutorialProject.init(path=".", template="minimal", name=None)` now accepts
+  built-in template and project-name overrides, and `tutorial_sdk` re-exports
+  `LocalBuilder`, `BuildResult`, `RunResult`, `ResolutionResult`, `diagnose`,
+  `DoctorReport`, `BackendStatus`, `Selection`, and all SDK exception classes
+  at the top level.
+- **Python 3.10 TOML support and Python 3.14 classifier**: added
+  `tomli>=2.0; python_version < '3.11'` for `pyproject.toml` dependency and
+  Python-version discovery on Python 3.10, and added the Python 3.14 classifier.
 - **Optional `docker` extra** (`pip install 'tutorial-sdk[docker]'`): installs
   `docker-py` (`docker~=7.2`). With `auto` (the default), `docker-sdk` is
   preferred when `docker-py` is installed and the daemon responds to a ping,
@@ -118,6 +127,11 @@ backward-compatible.
 
 ### Fixed
 
+- **Default target directory in `tutorial-sdk init`**: running
+  `tutorial-sdk init` without `PATH` now scaffolds into the current directory
+  instead of raising `TypeError`.
+- **Specification name validation**: `TutorialSpec.name` now rejects path
+  separators, `..`, leading `-` or `.`, and control characters.
 - **Orphaned containers on interrupted CLI runs**: `tutorial-sdk run` with
   `docker-cli` now supervises `docker run` via `--cidfile` in a dedicated
   session and force-removes containers that ignore `SIGINT` after the 10-second

@@ -400,3 +400,16 @@ def test_render_text_shows_config_and_notes(host, tmp_path):
 
 def test_version_of_missing_distribution():
     assert doctor._version("surely-not-installed-xyz") is None
+
+
+def test_redact_endpoint_masks_userinfo():
+    from tutorial_sdk.backend.base import redact_endpoint
+
+    assert (
+        redact_endpoint("http://alice:s3cr3t@proxy.internal:2375")
+        == "http://***@proxy.internal:2375"
+    )
+    assert redact_endpoint("unix:///var/run/docker.sock") == (
+        "unix:///var/run/docker.sock"
+    )
+    assert redact_endpoint(None) is None

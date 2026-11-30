@@ -1687,3 +1687,28 @@ def test_list_managed_daemon_loss(backend, client):
     client.containers.get_error = requests.exceptions.ConnectionError("x")
     with pytest.raises(BackendUnavailableError):
         backend.list_managed()
+
+
+def test_container_ref_rejects_url_traversal(backend, client, tmp_path):
+    victim = client.containers.add(
+        MockContainer("a" * 64, "postgres-prod", status="running")
+    )
+
+    with pytest.raises(ContainerStartFailed, match="Invalid container name"):
+        backend.run_detached("demo:latest", name="x/../postgres-prod")
+    assert victim.calls == []
+
+    bad_handle = ContainerHandle(
+        id="x/../postgres-prod",
+        name="bad",
+        backend="docker-sdk",
+    )
+    assert backend.is_running(bad_handle) is False
+    backend.remove(bad_handle, force=True)
+    assert victim.calls == []
+
+    src = tmp_path / "f.txt"
+    src.write_text("hi")
+    for unsafe_dest in ("/work/..", "/work/../etc/passwd", "rel/path"):
+        with pytest.raises(CopyFailed, match="Invalid destination"):
+            backend.copy_in(handle(), src, unsafe_dest)

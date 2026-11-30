@@ -27,6 +27,16 @@ def test_spec_invalid_name():
         TutorialSpec(name="")
     with pytest.raises(ValueError):
         TutorialSpec(name="   ")
+    for unsafe in (
+        "x/../victim",
+        "org/name",
+        "org\\name",
+        "-flag",
+        ".hidden",
+        "bad\nname",
+    ):
+        with pytest.raises(ValueError):
+            TutorialSpec(name=unsafe)
 
 
 def test_spec_load_and_write(tmp_path):

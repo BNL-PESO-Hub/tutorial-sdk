@@ -16,7 +16,7 @@ cd tutorial-sdk
 
 # Install in development mode with test and formatting extras
 # (and docker-py, for the docker-sdk backend)
-SETUPTOOLS_SCM_PRETEND_VERSION=0.1.0 pip install -e ".[dev,docker]"
+SETUPTOOLS_SCM_PRETEND_VERSION=0.2.0 pip install -e ".[dev,docker]"
 
 # Documentation tools
 pip install -e ".[docs]"
@@ -28,7 +28,7 @@ pip install -e ".[docs]"
 | :--- | :--- |
 | `docker` | docker-py, for the `docker-sdk` backend |
 | `dev` | `pytest`, `pytest-cov`, `ruff` |
-| `docs` | MkDocs, Material for MkDocs, mkdocstrings |
+| `docs` | MkDocs, Material for MkDocs, `mkdocstrings`, `pymdown-extensions` |
 
 ---
 
@@ -54,8 +54,9 @@ pytest
 `tests/test_backend_boundary.py` audits the sources: only
 `backend/docker_cli.py` may build `docker` commands, and only
 `backend/docker_sdk.py` may import docker-py. To exercise the SDK without
-Docker in your own tests, pass a `ContainerBackend` instance through
-`backend=` (for example `TutorialProject.build(backend=...)`).
+Docker in your own tests, pass a `ContainerBackend` instance
+(`from tutorial_sdk.backend import ContainerBackend`) through `backend=` (for
+example `TutorialProject.build(backend=...)`).
 
 ---
 
@@ -76,11 +77,15 @@ local. Push cases need a registry: they use `TUTORIAL_SDK_CONTRACT_REGISTRY`
 when set, otherwise they start a `registry:2` container, and they are skipped
 when neither works.
 
+<div class="wrap-middle" markdown>
+
 | Variable | Purpose | Default |
 | :--- | :--- | :--- |
 | `TUTORIAL_SDK_CONTRACT_BASE_IMAGE` | Base image of the test images | `busybox:1.36` |
 | `TUTORIAL_SDK_CONTRACT_REGISTRY` | `host:port` of a registry for push cases | unset (start one) |
 | `TUTORIAL_SDK_CONTRACT_REGISTRY_IMAGE` | Image of the registry started for push cases | `registry:2` |
+
+</div>
 
 The interrupt cases deliver Ctrl-C to a process group and run a `--shell`
 case under a pseudo-terminal, so run the suite on Linux or macOS. After a run,

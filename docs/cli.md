@@ -61,7 +61,7 @@ tutorial-sdk init --github ORG/REPO [PATH] [--remove-clone]
 
 Scripts (`.py`), data files (`.csv`, `.json`, `.parquet`, etc.), and documentation (`.md`, `.rst`) are discovered **within the directories containing notebooks** and their subdirectories. Top-level `README.md` is always included.
 
-If a `tutorial.yml` already exists in the target directory, it is validated and a status message is printed - no files are overwritten.
+When importing (`--from`, `--url`, or `--github`), if a `tutorial.yml` already exists in the target directory, it is validated and a status message is printed - no files are overwritten.
 
 **Python version** is detected from `.python-version` or `pyproject.toml` `requires-python` (defaults to `3.12`).
 

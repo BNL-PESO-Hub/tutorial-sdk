@@ -261,7 +261,7 @@ def _init(args: argparse.Namespace) -> int:
             remove_clone=args.remove_clone,
         )
     else:
-        TutorialProject.init(target)
+        TutorialProject.init(target or ".")
     return 0
 
 
@@ -700,14 +700,22 @@ def _emit_github_output(
     name: str,
     value: str,
 ) -> None:
-    """Write a key=value pair to GITHUB_OUTPUT."""
+    """Write a key=value pair safely to GITHUB_OUTPUT."""
 
     import os
+    import uuid
+
+    if any(ch in name for ch in ("=", "\r", "\n", "\x00")):
+        raise ConfigError(f"Invalid GitHub output key: {name!r}")
 
     env_path = os.environ.get("GITHUB_OUTPUT")
     if env_path:
         with Path(env_path).open("a") as stream:
-            stream.write(f"{name}={value}\n")
+            if "\n" in value or "\r" in value:
+                delimiter = f"ghadelim_{uuid.uuid4().hex}"
+                stream.write(f"{name}<<{delimiter}\n{value}\n{delimiter}\n")
+            else:
+                stream.write(f"{name}={value}\n")
 
 
 if __name__ == "__main__":

@@ -60,6 +60,7 @@ from .base import (
     ManagedContainer,
     RunExit,
     observe_running,
+    redact_endpoint,
     trap_signals,
 )
 from .docker_cli import DockerCliBackend, foreground_command
@@ -127,6 +128,9 @@ _BUILDKIT_ARGS = re.compile(
 )
 
 _LINE_BREAK = re.compile(r"\r\n|\r|\n")
+
+#: Valid Docker container name or hex ID (prevents Engine API URL traversal).
+_CONTAINER_REF = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*")
 
 
 def requires_buildkit(dockerfile: str) -> bool:
@@ -536,6 +540,11 @@ class DockerSdkBackend:
 
     def _container(self, container: ContainerHandle) -> Container:
         """Look up the live container object for a handle."""
+        if not _CONTAINER_REF.fullmatch(container.id):
+            raise self._errors.NotFound(
+                "404",
+                explanation=f"No such container: {container.id}",
+            )
         return self._client.containers.get(container.id)
 
     def _delegate(self, action: str) -> DockerCliBackend:
@@ -939,6 +948,10 @@ class DockerSdkBackend:
         errors = self._errors
         with self._guard("Starting container"):
             if name:
+                if not _CONTAINER_REF.fullmatch(name):
+                    raise ContainerStartFailed(
+                        f"Invalid container name: {name!r}"
+                    )
                 # Replace any stale container with the same name
                 # (the CLI backend's blind ``docker rm -f``).
                 try:
@@ -1054,7 +1067,13 @@ class DockerSdkBackend:
         if not src.exists():
             raise CopyFailed(f"lstat {src}: no such file or directory")
         target = PurePosixPath(dest)
-        if not target.name:
+        segments = [seg for seg in dest.split("/") if seg]
+        if (
+            "\x00" in dest
+            or not dest.startswith("/")
+            or not target.name
+            or any(seg in {".", ".."} for seg in segments)
+        ):
             raise CopyFailed(f"Invalid destination path: {dest!r}")
         data = _tar_single(src, target.name)
 
@@ -1092,7 +1111,7 @@ class DockerSdkBackend:
         ``tutorial-sdk doctor``; never raises.
         """
         notes: list[str] = []
-        endpoint = self._endpoint
+        endpoint = redact_endpoint(self._endpoint)
         if endpoint is None and self._endpoint_source == "default":
             endpoint = _default_endpoint()
         try:

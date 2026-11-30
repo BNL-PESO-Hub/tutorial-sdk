@@ -24,6 +24,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Iterator, Protocol, runtime_checkable
+from urllib.parse import urlsplit, urlunsplit
 
 #: Callback invoked with each build or push log line as it is produced.
 LogCallback = Callable[[str], None]
@@ -428,3 +429,25 @@ def trap_signals(signums: tuple[int, ...]) -> Iterator[list[int]]:
     finally:
         for signum, handler in previous.items():
             signal.signal(signum, handler)
+
+
+def redact_endpoint(endpoint: str | None) -> str | None:
+    """Mask userinfo credentials in a daemon endpoint URL, if present.
+
+    Args:
+        endpoint: Daemon endpoint URL, or ``None``.
+
+    Returns:
+        Endpoint URL with userinfo replaced by ``***``, or the original
+        value if no credentials are present.
+    """
+    if not endpoint or "@" not in endpoint or "://" not in endpoint:
+        return endpoint
+    try:
+        parts = urlsplit(endpoint)
+    except ValueError:
+        return endpoint
+    if not parts.username and parts.password is None:
+        return endpoint
+    _, _, hostinfo = parts.netloc.rpartition("@")
+    return urlunsplit(parts._replace(netloc=f"***@{hostinfo}"))

@@ -11,14 +11,14 @@ if not report.passed:
 
 # ensure Docker is running
 build_result = project.build(image="my-org/my-tutorial:v1.0")
-# build includes generating artifacts first,
-# which you can run manually as following to debug or customize:
+# build() calls LocalBuilder.prepare() automatically before invoking Docker.
+# To generate and inspect the artifacts on disk without running Docker:
 #
 #   builder = LocalBuilder(project.spec, project.root)
-#   builder.write_dockerfile()
-#   builder.write_manifest()
-#   builder.write_devcontainer()
-#   builder.build(image="my-org/my-tutorial:v1.0")
+#   builder.prepare(image="my-org/my-tutorial:v1.0")
+#
+# To inject custom Dockerfile instructions, use build.custom_sections in
+# tutorial.yml (or tutorial_sdk.builder.DockerBuilder for a hand-written file).
 print(build_result.image, build_result.status)
 
 # run the tutorial container

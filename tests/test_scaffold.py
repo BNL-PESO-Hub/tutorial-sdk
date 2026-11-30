@@ -131,3 +131,13 @@ def test_project_init_default_and_templates(tmp_path):
 def test_project_init_unknown_template(tmp_path):
     with pytest.raises(ScaffoldError, match="Unknown template: invalid"):
         TutorialProject.init(tmp_path / "bad", template="invalid")
+
+
+def test_project_init_defaults_to_cwd_basename(tmp_path, monkeypatch):
+    cwd = tmp_path / "cwd-tutorial"
+    cwd.mkdir()
+    monkeypatch.chdir(cwd)
+
+    project = TutorialProject.init()
+    assert project.spec.name == "cwd-tutorial"
+    assert (cwd / "tutorial.yml").exists()

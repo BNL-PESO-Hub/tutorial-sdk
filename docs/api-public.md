@@ -1,5 +1,11 @@
 # Public API Reference
 
+All symbols below are exported directly from `tutorial_sdk`. Low-level
+container backend interfaces (`ContainerBackend`, `DockerCliBackend`,
+`DockerSdkBackend`, `get_backend`, `LogCallback`, `BackendName`) are
+importable from `tutorial_sdk.backend` (see
+[Container Backends](architecture.md#container-backends)).
+
 ## Project Orchestration
 
 ::: tutorial_sdk.TutorialProject
